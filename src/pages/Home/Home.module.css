@@ -1,16 +1,19 @@
 .home {
-    background: white;
-    padding: 40px 20px;
+    background: #fdfeff;
+    padding: 30px 60px 60px;
 }
 
 .home h1 {
     font-size: 3.2rem;
+    color: var(--text-dark);
+    margin-bottom: 20px;
 }
 
 .container {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 18px;
+    margin-top: 12px;
 }
 
 .user-message {
@@ -38,6 +41,7 @@
     flex-grow: 1;
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     margin-right: 16px;
 }
 
@@ -49,6 +53,7 @@
 
 .list-control-container label {
     font-size: 1.1rem;
+    color: var(--text-light);
 }
 
 .list-control-container:not(:last-child) {
@@ -58,6 +63,11 @@
 .list-control {
     margin-top: 4px;
     padding: 6px;
-    font-size: 1.1rem;
-    
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+input.list-control {
+    min-width: 250px;
 }

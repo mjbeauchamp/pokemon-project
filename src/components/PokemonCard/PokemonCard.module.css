@@ -1,9 +1,12 @@
 .card {
-    background-color: gray;
+    /* background-color: rgb(243, 243, 243); */
+    /* background-color: #eff3f6; */
+    /* background-color: #eef0f1; */
+    background-color: #edf3f7;
     border-radius: 6px;
-    padding: 12px;
+    padding: 18px 18px 24px;
     transition: all 0.2s ease-in;
-    box-shadow: 0 0.2rem 0.2rem #55525433;
+    box-shadow: 0 0.1rem 0.1rem #55525433;
 }
 
 .card a {
@@ -15,9 +18,10 @@
 }
 
 .card-title {
-    font-size: 1.2rem;
-    color: black;
+    font-size: 1.25rem;
+    color: var(--text-dark);
     text-transform: uppercase;
+    margin-bottom: 16px;
 }
 
 .link-disabled {
@@ -28,4 +32,43 @@
 .card:hover {
     transform: translateY(-2px);
     box-shadow: 0 0.3rem 0.3rem #2e232b33;
+    background-color: #e1ecf4;
+}
+
+.type-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.type-list li {
+    /* border: 1px solid #443777;
+    color: #443777; */
+    border: 1px solid white;
+    color: white;
+    /* background: #78728e; */
+    background: var(--pokemon-blue-dark);
+    padding: 4px 8px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 400;
+    font-size: 0.8rem;
+}
+
+.image-container {
+    /* background: #fbfcfd; */
+    background: #fdfeff;
+    border-radius: 4px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.image-container img {
+    width: 100%;
+}
+
+.stats {
+    width: 100%;
 }

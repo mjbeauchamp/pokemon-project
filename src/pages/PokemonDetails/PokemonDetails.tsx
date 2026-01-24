@@ -99,9 +99,11 @@ export default function PokemonDetails() {
 
             if (evolutionDetails) {
                 return (
-                    <li key={evolutionDetails.id}>
-                        <PokemonCard isCurrentDetail={evolutionDetails.id?.toString() === id} {...evolutionDetails} />
-                    </li>
+                    <PokemonCard 
+                        key={evolutionDetails.id} 
+                        isCurrentDetail={evolutionDetails.id?.toString() === id} {...evolutionDetails}
+                        header3={true}
+                    />
                 )
             }
         }   
@@ -124,21 +126,27 @@ export default function PokemonDetails() {
                     <span>Back</span>
                 </button>
 
-                <div className={styles['pokemon-details']}>
-                    <h1>{pokemonDetails?.name}</h1>
-                    
-                    {pokemonDetails?.image && <img src={pokemonDetails.image} alt={pokemonDetails?.name} />}
+                {pokemonDetails && <div className={styles['pokemon-details']}>
+                    <div className={styles['primary-info']}>
+                        <h1>{pokemonDetails?.name}</h1>
+                        
+                        <div className={styles['image-container']}>
+                            <img src={pokemonDetails.image} alt={pokemonDetails?.name} />
+                        </div>
+                    </div>
 
-                    {pokemonDetails?.sound && <button onClick={playCry}>Play Cry</button>}
-                </div>
+                    <div>
+                        {pokemonDetails?.sound && <button onClick={playCry}>Play Cry</button>}
+                    </div>
+                </div>}
 
-                {/* TODO IN PRODUCTION: I'd design this so you could see different possible evolution paths */}
+                {/* TODO IN PRODUCTION: I'd add more detail to the data and here, so you could see different possible evolution paths */}
                 {evolutionChain.length > 0 && 
                     <div className={styles['evolution-container']}>
-                        <h2>Potential Evolution Stages</h2>
-                        <ul className={styles['evolution-grid']}>
+                        <h2>Potential Evolution</h2>
+                        <div className={styles['evolution-grid']}>
                             {evolutionList}
-                        </ul>
+                        </div>
                     </div>
                 }
             </div>

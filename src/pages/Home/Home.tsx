@@ -90,6 +90,7 @@ function Home() {
 
                         {types?.size > 0 && 
                             <div className={styles['list-control-container']}>
+                                {/* TODO IN PRODUCTION: Use component library for more configurable select styles and behavior */}
                                 <label htmlFor="typeSearch">Type filter:</label>
                                 <select
                                     id="typeSearch"
@@ -110,6 +111,7 @@ function Home() {
                     
 
                     <div className={styles['list-control-container']}>
+                        {/* TODO IN PRODUCTION: Use component library for more configurable select styles and behavior */}
                         <label htmlFor="sort">Sort:</label>
                         <select
                             id="sort"
@@ -134,7 +136,7 @@ function Home() {
 
                 {(displayedPokemon?.length === 0) && 
                     <div className={styles['user-message']}>
-                        <h1 className={styles['large-font']}>No items found.</h1>
+                        <h1 className={styles['large-font']}>No Pokémon found.</h1>
                     </div>
                 }
             </>
