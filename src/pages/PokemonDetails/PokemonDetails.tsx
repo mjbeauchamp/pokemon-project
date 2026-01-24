@@ -12,6 +12,9 @@ import styles from "./PokemonDetails.module.css";
 export default function PokemonDetails() {
     const [pokemonDetails, setPokemonDetails] = useState<IPokemonWithDetails | null>(null);
     const [evolutionChain, setEvolutionChain] = useState<string[]>([]);
+    const [habitat, setHabitat] = useState('');
+    const [growthRate, setGrowthRate] = useState('');
+    const [evolvesFromSpecies, setEvolvesFromSpecies] = useState(''); 
     const {id} = useParams();
     const navigate = useNavigate();
 
@@ -23,7 +26,7 @@ export default function PokemonDetails() {
         throw new Error('Pokemon data context not available.');
     }
 
-    const { pokemon } = pokemonContext;
+    const { pokemon, loading } = pokemonContext;
 
     const pokemonCry = pokemonDetails?.sound && new Audio(pokemonDetails.sound);
 
@@ -64,11 +67,24 @@ export default function PokemonDetails() {
         const fetchSpeciesData = async (id: string) => {
             try {
                 const response = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
-                // TODO IN PRODUCTION: Add response.ok check and better error handling
+                // TODO IN PRODUCTION: Add response.ok check and better error handling and data shape checking
                 const result = await response.json();
+                console.log(result)
                 
                 if (result.evolution_chain?.url) {
                     fetchEvolutionChain(result.evolution_chain.url)
+                }
+
+                if (result.habitat?.name) {
+                    setHabitat(result.habitat.name.toUpperCase());
+                }
+
+                if (result.growth_rate?.name) {
+                    setGrowthRate(result.growth_rate.name.toUpperCase());
+                }
+
+                if (result.evolves_from_species?.name) {
+                    setEvolvesFromSpecies(result.evolves_from_species.name.toUpperCase());
                 }
             } catch (err) {
                 // TODO IN PRODUCTION: Add better error handling
@@ -126,6 +142,8 @@ export default function PokemonDetails() {
                     <span>Back</span>
                 </button>
 
+                {loading && <h1 className="text-lg">Loading...</h1>}
+
                 {pokemonDetails && <div className={styles['pokemon-details']}>
                     <div className={styles['primary-info']}>
                         <h1>{pokemonDetails?.name}</h1>
@@ -136,6 +154,31 @@ export default function PokemonDetails() {
                     </div>
 
                     <div>
+                        {habitat && <p>
+                            <span>Habitat: </span>
+                            <span>{habitat}</span>
+                        </p>}
+
+                        {growthRate && <p>
+                            <span>Growth Rate: </span>
+                            <span>{growthRate}</span>
+                        </p>}
+
+                        {(evolvesFromSpecies && evolvesFromSpecies !== pokemonDetails?.name?.toUpperCase()) && <p>
+                            <span>Evolves From: </span>
+                            <span>{evolvesFromSpecies}</span>
+                        </p>}
+
+                        {pokemonDetails.types && <p>
+                            <span>Types: </span>
+                            {pokemonDetails.types.map((type, i, array) => {
+                                const text = i === array.length - 1 ? type : `${type}, `
+                                return <span key={`${i}-${type}`}>{text}</span>
+                            })}
+                        </p>}
+
+                        <hr />
+
                         {pokemonDetails?.sound && <button onClick={playCry}>Play Cry</button>}
                     </div>
                 </div>}

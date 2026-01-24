@@ -11,7 +11,8 @@
 
   margin: 0 auto;
   background-color: var(--pokemon-blue-dark);
-  background: linear-gradient(to bottom, var(--pokemon-blue-dark) 300px, #0f224a 1000px)
+  /* background: linear-gradient(to bottom, var(--pokemon-blue-dark) 300px, #0f224a 1000px); */
+  background: linear-gradient(to bottom, #cb1c1c 300px, #780101 1000px);
 }
 
 *,
@@ -82,4 +83,14 @@ a:visited {
 
 .btn.text-style {
   background-color: transparent;
+}
+
+.text-lg {
+  font-size: 2rem;
+}
+
+@media(max-width: 600px) {
+  .page-content {
+    width: 90%;
+  }
 }

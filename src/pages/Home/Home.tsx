@@ -69,7 +69,7 @@ function Home() {
 
             {loading && 
                 <div className={styles['user-message']}>
-                    <h1 className={styles['large-font']}>Loading...</h1>
+                    <h2 className="text-lg">Loading...</h2>
                 </div>
             }
             
@@ -136,7 +136,7 @@ function Home() {
 
                 {(displayedPokemon?.length === 0) && 
                     <div className={styles['user-message']}>
-                        <h1 className={styles['large-font']}>No Pokémon found.</h1>
+                        <h2 className="text-lg">No Pokémon found.</h2>
                     </div>
                 }
             </>

@@ -16,7 +16,7 @@
     background: #edf3f7;
     border-radius: 6px;
     padding: 40px;
-    margin: 20px 0 60px;;
+    margin-bottom: 60px;
 }
 
 .primary-info {
@@ -60,6 +60,7 @@
 
 .back-btn {
     color: var(--text-primary);
+    margin-bottom: 30px;
 }
 
 .back-btn:hover {

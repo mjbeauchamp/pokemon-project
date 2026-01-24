@@ -24,10 +24,6 @@
     justify-content: center;
 }
 
-.user-message .large-font {
-    font-size: 2rem;
-}
-
 .list-controls {
     width: 100%;
     display: flex;
@@ -70,4 +66,10 @@
 
 input.list-control {
     min-width: 250px;
+}
+
+@media(max-width: 600px) {
+    .home {
+        padding: 30px 30px 60px;
+    }
 }
