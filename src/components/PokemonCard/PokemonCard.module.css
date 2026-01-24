@@ -2,6 +2,7 @@
     background-color: gray;
     border-radius: 6px;
     padding: 12px;
+    transition: transform 0.2s ease-in;
 }
 
 .card a {
@@ -21,4 +22,9 @@
 .link-disabled {
     pointer-events: none;
     opacity: 0.5;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.2rem 0.2rem #2e232b33;
 }

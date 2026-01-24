@@ -28,15 +28,16 @@ export default function PokemonDetails() {
     useEffect(() => {
         const parseEvolutionChain = (data: IEvolutionChainNode[] , evolutionList: string[] = []) => {
             if (Array.isArray(data) && data.length > 0) {
-                const nextPokemon = data[0];
-                const nextPokemonData = nextPokemon?.species?.name;
+                data.forEach((nextPokemon: IEvolutionChainNode) => {
+                    const nextPokemonData = nextPokemon?.species?.name;
 
-                if (nextPokemonData) {
-                    evolutionList.push(nextPokemonData)
-                    if (Array.isArray(nextPokemon.evolves_to) && nextPokemon.evolves_to.length > 0) {
-                        parseEvolutionChain(nextPokemon.evolves_to, evolutionList)
+                    if (nextPokemonData) {
+                        evolutionList.push(nextPokemonData)
+                        if (Array.isArray(nextPokemon.evolves_to) && nextPokemon.evolves_to.length > 0) {
+                            parseEvolutionChain(nextPokemon.evolves_to, evolutionList)
+                        }
                     }
-                }
+                });
             }
 
             return evolutionList;
@@ -88,6 +89,8 @@ export default function PokemonDetails() {
     const evolutionList = evolutionChain.map(evolutionName => {
         if (Array.isArray(pokemon)) {
             const evolutionDetails = pokemon.find(p => p.name === evolutionName);
+
+            console.log(evolutionDetails)
 
             if (evolutionDetails) {
                 return (

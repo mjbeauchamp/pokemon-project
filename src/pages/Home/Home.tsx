@@ -1,7 +1,8 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useMemo } from "react";
 import styles from './Home.module.css'
 import { PokemonContext } from "../../providers/PokemonProvider";
 import type { IPokemonContextType } from "../../providers/PokemonProvider";
+import type { IPokemonWithDetails } from "../../types/pokemonTypes";
 import PokemonCard from "../../components/PokemonCard/PokemonCard";
 
 /*
@@ -23,6 +24,7 @@ function Home() {
 
     const { pokemon } = pokemonContext;
     const [searchTerm, setSearchTerm] = useState('');
+    const [sortOrder, setSortOrder] = useState('');
 
     
     
@@ -34,14 +36,35 @@ function Home() {
         return pokemon;
     });
 
+    const sortedPokemon = useMemo(() => {
+        if (!sortOrder) return filteredPokemon;
+
+        return [...filteredPokemon].sort((a: IPokemonWithDetails, b: IPokemonWithDetails) => {
+            
+            return sortOrder === "asc" ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name);
+        });
+    }, [filteredPokemon, sortOrder])
+
     return (
         <div className={`${styles.home} page-content`}>
-            <label>
-                Search:
-                <input type="text" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
-            </label>
+            <div className={styles['list-controls']}>
+                <label>
+                    Search:
+                    <input type="text" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+                </label>
+
+                <label>
+                    <span>Sort:</span>
+                    <select value={sortOrder} onChange={(e) => setSortOrder(e.target.value)}>
+                        <option value="">Default</option>
+                        <option value="asc">A-Z</option>
+                        <option value="desc">Z-A</option>
+                    </select>
+                </label>
+            </div>
+            
             <div className={styles.container}>
-                {filteredPokemon?.map((pokemon) => (
+                {sortedPokemon?.map((pokemon) => (
                     <PokemonCard {...pokemon} key={pokemon.id} />
                 ))}
             </div>
