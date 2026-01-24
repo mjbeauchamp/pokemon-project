@@ -31,7 +31,7 @@ function Home() {
     useEffect(() => {
         const timeout = setTimeout(() => {
             setDebouncedSearchTerm(searchTerm);
-        }, 300);
+        }, 250);
       
         return () => clearTimeout(timeout);
       }, [searchTerm]);
@@ -60,6 +60,7 @@ function Home() {
 
     return (
         <div className={`${styles.home} page-content`}>
+            <h1>Pokédex</h1>
             {error && 
                 <div className={styles['user-message']}>
                     <h1 className="error">{error}</h1>
@@ -74,16 +75,28 @@ function Home() {
             
             {(!loading && !error && displayedPokemon) && <>
                 <div className={styles['list-controls']}>
-                    <div>
-                        <label>
-                            Search:
-                            <input type="text" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
-                        </label>
+                    <div className={styles['filter-controls']}>
+                        <div className={styles['list-control-container']}>
+                            <label htmlFor="searchTerm">Search by name:</label>
+                            <input
+                                id="searchTerm"
+                                type="text" 
+                                value={searchTerm} 
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                                className={styles['list-control']}
+                            />
+                        </div>
+                            
 
                         {types?.size > 0 && 
-                            <label>
-                                <span>Filter by type:</span>
-                                <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}>
+                            <div className={styles['list-control-container']}>
+                                <label htmlFor="typeSearch">Type filter:</label>
+                                <select
+                                    id="typeSearch"
+                                    value={typeFilter}
+                                    onChange={(e) => setTypeFilter(e.target.value)}
+                                    className={styles['list-control']}
+                                >
                                     <option value="">All Types</option>
                                     {[...types].map((type, i) => {
                                         return (
@@ -91,19 +104,24 @@ function Home() {
                                         )
                                     })}
                                 </select>
-                            </label>
+                            </div>
                         }
                     </div>
                     
 
-                    <label>
-                        <span>Sort:</span>
-                        <select value={sortOrder} onChange={(e) => setSortOrder(e.target.value)}>
+                    <div className={styles['list-control-container']}>
+                        <label htmlFor="sort">Sort:</label>
+                        <select
+                            id="sort"
+                            value={sortOrder} 
+                            onChange={(e) => setSortOrder(e.target.value)} 
+                            className={styles['list-control']}
+                        >
                             <option value="">Default</option>
                             <option value="asc">A-Z</option>
                             <option value="desc">Z-A</option>
                         </select>
-                    </label>
+                    </div>
                 </div>
 
                 {(displayedPokemon?.length > 0) && 

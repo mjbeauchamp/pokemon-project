@@ -1,8 +1,7 @@
 #root {
   --text-primary: #464646;
   margin: 0 auto;
-  background-color: #616161;
-  color: white;
+  background-color: hsl(0, 0%, 38%);
 }
 
 html, body, div, span, applet, object, iframe,
@@ -29,7 +28,6 @@ time, mark, audio, video {
   font-style: normal;
   font-variation-settings:
     "wdth" 100;
-  color: var(--text-primary);
 }
 
 ul {
@@ -52,4 +50,18 @@ a:visited {
 
 .error {
   color: rgb(203, 15, 15);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn.text-style {
+  background-color: transparent;
 }

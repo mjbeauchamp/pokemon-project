@@ -3,17 +3,14 @@
     padding: 40px 20px;
 }
 
+.home h1 {
+    font-size: 3.2rem;
+}
+
 .container {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 10px;
-}
-
-.list-controls {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
 }
 
 .user-message {
@@ -26,4 +23,41 @@
 
 .user-message .large-font {
     font-size: 2rem;
+}
+
+.list-controls {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 20px 0;
+}
+
+.filter-controls {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    margin-right: 16px;
+}
+
+.list-control-container {
+    display: flex;
+    flex-direction: column;
+    margin: 4px 0;
+}
+
+.list-control-container label {
+    font-size: 1.1rem;
+}
+
+.list-control-container:not(:last-child) {
+    margin-right: 16px;
+}
+
+.list-control {
+    margin-top: 4px;
+    padding: 6px;
+    font-size: 1.1rem;
+    
 }

@@ -4,6 +4,8 @@ import { PokemonContext } from "../../providers/PokemonProvider";
 import type { IPokemonContextType } from "../../providers/PokemonProvider";
 import type { IPokemonWithDetails, IEvolutionChainNode } from "../../types/pokemonTypes";
 import PokemonCard from "../../components/PokemonCard/PokemonCard";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import styles from "./PokemonDetails.module.css";
 
 
@@ -117,7 +119,10 @@ export default function PokemonDetails() {
     return (
         <>            
             <div className={`page-content ${styles['pokemon-details-container']}`}>
-                <button onClick={navigateBack}>Back</button>
+                <button onClick={navigateBack} className={`btn text-style ${styles['back-btn']}`}>
+                    <FontAwesomeIcon icon={faArrowLeft} size="sm"></FontAwesomeIcon>
+                    <span>Back</span>
+                </button>
 
                 <div className={styles['pokemon-details']}>
                     <h1>{pokemonDetails?.name}</h1>
@@ -129,7 +134,7 @@ export default function PokemonDetails() {
 
                 {/* TODO IN PRODUCTION: I'd design this so you could see different possible evolution paths */}
                 {evolutionChain.length > 0 && 
-                    <div>
+                    <div className={styles['evolution-container']}>
                         <h2>Potential Evolution Stages</h2>
                         <ul className={styles['evolution-grid']}>
                             {evolutionList}
