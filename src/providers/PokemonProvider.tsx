@@ -21,9 +21,11 @@ export default function PokemonProvider({ children }: IPokemonProviderProps) {
             try {
                 const response = await fetch(url);
                 const result = await response.json();
+                console.log(result)
                 const details: Omit<IPokemonWithDetails, 'name' | 'url'> = {
                     image: result.sprites.front_default,
-                    id: result.id
+                    id: result.id,
+                    sound: result.cries.latest
                 }
                 return details;
             } catch (err) {

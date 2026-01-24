@@ -23,6 +23,8 @@ export default function PokemonDetails() {
 
     const { pokemon } = pokemonContext;
 
+    const pokemonCry = pokemonDetails?.sound && new Audio(pokemonDetails.sound);
+
     useEffect(() => {
         const parseEvolutionChain = (data: IEvolutionChainNode[] , evolutionList: string[] = []) => {
             if (Array.isArray(data) && data.length > 0) {
@@ -99,6 +101,13 @@ export default function PokemonDetails() {
         return null;
     })
 
+    const playCry = () => {
+        if (pokemonCry) {
+            pokemonCry.currentTime = 0; // restart if already playing
+            pokemonCry.play();
+        }
+    }
+
     return (
         <>            
             <div className={`page-content ${styles['pokemon-details-container']}`}>
@@ -108,6 +117,8 @@ export default function PokemonDetails() {
                     <h1>{pokemonDetails?.name}</h1>
                     
                     {pokemonDetails?.image && <img src={pokemonDetails.image} alt={pokemonDetails?.name} />}
+
+                    {pokemonDetails?.sound && <button onClick={playCry}>Play Cry</button>}
                 </div>
 
                 {evolutionChain.length > 0 && 

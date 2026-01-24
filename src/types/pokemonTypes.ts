@@ -6,6 +6,7 @@ export interface IPokemon {
 export interface IPokemonWithDetails extends IPokemon {
     image?: string;
     id?: number;
+    sound?: string;
 }
 
 export interface IEvolutionSpecies {
