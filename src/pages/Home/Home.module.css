@@ -15,3 +15,15 @@
     align-items: center;
     justify-content: space-between;
 }
+
+.user-message {
+    margin-top: 100px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-message .large-font {
+    font-size: 2rem;
+}

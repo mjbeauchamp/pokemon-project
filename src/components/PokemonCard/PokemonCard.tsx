@@ -7,11 +7,20 @@ interface PokemonCardProps extends IPokemonWithDetails {
 }
 
 export default function PokemonCard(props: PokemonCardProps) {
+
     return (
         <div className={styles.card}>
             <Link to={`/${props.id}`} aria-disabled={props.isCurrentDetail} className={props.isCurrentDetail ? styles['link-disabled'] : '' }>
-                {props.image ? <img src={props.image} /> : null}
+                {props.image ? <img src={props.image} alt={props.name} /> : null}
                 <p className={styles['card-title']}>{props.name}</p>
+                {props.types && <ul>
+                        {props.types.map((type) => {
+                            return (
+                                <li key={type}>{type}</li>
+                            )
+                        })}
+                    </ul>
+                }
             </Link>
         </div>
     );

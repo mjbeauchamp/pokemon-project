@@ -16,7 +16,7 @@ export default function PokemonDetails() {
     const pokemonContext: IPokemonContextType | null = useContext(PokemonContext);
 
     if (!pokemonContext || pokemonContext === null) {
-        //TODO FOR PRODUCTION: Add better error handling
+        //TODO FOR PRODUCTION: Add better error handling, break context out into a hook 
         console.error('Pokemon data context not available.')
         throw new Error('Pokemon data context not available.');
     }
@@ -27,6 +27,8 @@ export default function PokemonDetails() {
 
     useEffect(() => {
         const parseEvolutionChain = (data: IEvolutionChainNode[] , evolutionList: string[] = []) => {
+            // TODO IN PRODUCTION: I'd parse and organize this better, so that you could illustrate
+            // different potential evolution paths more clearly
             if (Array.isArray(data) && data.length > 0) {
                 data.forEach((nextPokemon: IEvolutionChainNode) => {
                     const nextPokemonData = nextPokemon?.species?.name;
@@ -46,6 +48,7 @@ export default function PokemonDetails() {
         const fetchEvolutionChain = async (url: string) => {
             try {
                 const response = await fetch(url);
+                // TODO IN PRODUCTION: Add response.ok check and better error handling
                 const result = await response.json();
                 const evolutionList = parseEvolutionChain([result.chain])
 
@@ -59,12 +62,14 @@ export default function PokemonDetails() {
         const fetchSpeciesData = async (id: string) => {
             try {
                 const response = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
+                // TODO IN PRODUCTION: Add response.ok check and better error handling
                 const result = await response.json();
-
+                
                 if (result.evolution_chain?.url) {
                     fetchEvolutionChain(result.evolution_chain.url)
                 }
             } catch (err) {
+                // TODO IN PRODUCTION: Add better error handling
                 console.error(err);
                 return;
             }
@@ -89,8 +94,6 @@ export default function PokemonDetails() {
     const evolutionList = evolutionChain.map(evolutionName => {
         if (Array.isArray(pokemon)) {
             const evolutionDetails = pokemon.find(p => p.name === evolutionName);
-
-            console.log(evolutionDetails)
 
             if (evolutionDetails) {
                 return (
@@ -124,14 +127,16 @@ export default function PokemonDetails() {
                     {pokemonDetails?.sound && <button onClick={playCry}>Play Cry</button>}
                 </div>
 
+                {/* TODO IN PRODUCTION: I'd design this so you could see different possible evolution paths */}
                 {evolutionChain.length > 0 && 
-                    <ul className={styles['evolution-grid']}>
-                        {evolutionList}
-                    </ul>
+                    <div>
+                        <h2>Potential Evolution Stages</h2>
+                        <ul className={styles['evolution-grid']}>
+                            {evolutionList}
+                        </ul>
+                    </div>
                 }
             </div>
-            
-            
         </>
     )
 }

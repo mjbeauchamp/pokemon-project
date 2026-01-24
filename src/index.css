@@ -49,3 +49,7 @@ a {
 a:visited {
   color: inherit;
 }
+
+.error {
+  color: rgb(203, 15, 15);
+}
