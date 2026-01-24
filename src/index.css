@@ -1,28 +1,7 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #root {
-  max-width: 1280px;
+  --text-primary: #464646;
   margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
-  background-color: #0A0A0A;
+  background-color: #616161;
   color: white;
 }
 
@@ -45,23 +24,28 @@ time, mark, audio, video {
 	font-size: 100%;
 	font: inherit;
 	vertical-align: baseline;
-
+  font-family: 'Roboto', sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+  color: var(--text-primary);
 }
 
-.container {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 10px;
+ul {
+  list-style: none;
+  padding: 0;
 }
 
-.card {
-    background-color: gray;
-    border-radius: 6px;
-    padding: 12px;
+.page-content {
+  width: 80%;
+  max-width: 1280px;
 }
 
-.card-title {
-    font-size: 1.2rem;
-    color: black;
-    text-transform: uppercase;
+a {
+  text-decoration: none;
+}
+
+a:visited {
+  color: inherit;
 }

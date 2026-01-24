@@ -1,0 +1,18 @@
+export interface IPokemon {
+    name: string;
+    url: string;
+}
+
+export interface IPokemonWithDetails extends IPokemon {
+    image?: string;
+    id?: number;
+}
+
+export interface IEvolutionSpecies {
+    name: string;
+}
+
+export interface IEvolutionChainNode {
+    species: IEvolutionSpecies;
+    evolves_to: IEvolutionChainNode[];
+}

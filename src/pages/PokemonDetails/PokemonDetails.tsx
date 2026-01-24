@@ -1,0 +1,123 @@
+import { useEffect, useContext, useState } from "react";
+import { useParams, useNavigate } from "react-router";
+import { PokemonContext } from "../../providers/PokemonProvider";
+import type { IPokemonContextType } from "../../providers/PokemonProvider";
+import type { IPokemonWithDetails, IEvolutionChainNode } from "../../types/pokemonTypes";
+import PokemonCard from "../../components/PokemonCard/PokemonCard";
+import styles from "./PokemonDetails.module.css";
+
+
+export default function PokemonDetails() {
+    const [pokemonDetails, setPokemonDetails] = useState<IPokemonWithDetails | null>(null);
+    const [evolutionChain, setEvolutionChain] = useState<string[]>([]);
+    const {id} = useParams();
+    const navigate = useNavigate();
+
+    const pokemonContext: IPokemonContextType | null = useContext(PokemonContext);
+
+    if (!pokemonContext || pokemonContext === null) {
+        //TODO FOR PRODUCTION: Add better error handling
+        console.error('Pokemon data context not available.')
+        throw new Error('Pokemon data context not available.');
+    }
+
+    const { pokemon } = pokemonContext;
+
+    useEffect(() => {
+        const parseEvolutionChain = (data: IEvolutionChainNode[] , evolutionList: string[] = []) => {
+            if (Array.isArray(data) && data.length > 0) {
+                const nextPokemon = data[0];
+                const nextPokemonData = nextPokemon?.species?.name;
+
+                if (nextPokemonData) {
+                    evolutionList.push(nextPokemonData)
+                    if (Array.isArray(nextPokemon.evolves_to) && nextPokemon.evolves_to.length > 0) {
+                        parseEvolutionChain(nextPokemon.evolves_to, evolutionList)
+                    }
+                }
+            }
+
+            return evolutionList;
+        }
+
+        const fetchEvolutionChain = async (url: string) => {
+            try {
+                const response = await fetch(url);
+                const result = await response.json();
+                const evolutionList = parseEvolutionChain([result.chain])
+
+                setEvolutionChain(evolutionList);
+            } catch (err) {
+                console.error(err);
+                return;
+            }
+        }
+
+        const fetchSpeciesData = async (id: string) => {
+            try {
+                const response = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
+                const result = await response.json();
+
+                if (result.evolution_chain?.url) {
+                    fetchEvolutionChain(result.evolution_chain.url)
+                }
+            } catch (err) {
+                console.error(err);
+                return;
+            }
+        }
+
+        if (id && pokemon?.length > 0) {
+            const details = pokemon.find(p => p.id?.toString() === id);
+            if (details) {
+                setPokemonDetails(details);
+
+                if (details.id) {
+                    fetchSpeciesData(details.id.toString());
+                }
+            }
+        }
+    }, [id, pokemon])
+
+    const navigateBack = () => {
+        navigate(-1);
+    }
+
+    const evolutionList = evolutionChain.map(evolutionName => {
+        if (Array.isArray(pokemon)) {
+            const evolutionDetails = pokemon.find(p => p.name === evolutionName);
+
+            if (evolutionDetails) {
+                return (
+                    <li key={evolutionDetails.id}>
+                        <PokemonCard isCurrentDetail={evolutionDetails.id?.toString() === id} {...evolutionDetails} />
+                    </li>
+                )
+            }
+        }   
+
+        return null;
+    })
+
+    return (
+        <>            
+            <div className={`page-content ${styles['pokemon-details-container']}`}>
+                <button onClick={navigateBack}>Back</button>
+
+                <div className={styles['pokemon-details']}>
+                    <h1>{pokemonDetails?.name}</h1>
+                    
+                    {pokemonDetails?.image && <img src={pokemonDetails.image} alt={pokemonDetails?.name} />}
+                </div>
+
+                {evolutionChain.length > 0 && 
+                    <ul className={styles['evolution-grid']}>
+                        {evolutionList}
+                    </ul>
+                }
+            </div>
+            
+            
+        </>
+    )
+}
