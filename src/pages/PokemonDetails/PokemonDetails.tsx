@@ -12,9 +12,9 @@ import styles from "./PokemonDetails.module.css";
 export default function PokemonDetails() {
     const [pokemonDetails, setPokemonDetails] = useState<IPokemonWithDetails | null>(null);
     const [evolutionChain, setEvolutionChain] = useState<string[]>([]);
-    const [habitat, setHabitat] = useState('');
     const [growthRate, setGrowthRate] = useState('');
-    const [evolvesFromSpecies, setEvolvesFromSpecies] = useState(''); 
+    const [evolvesFromSpecies, setEvolvesFromSpecies] = useState('');
+    const [description, setDescription] = useState('');
     const {id} = useParams();
     const navigate = useNavigate();
 
@@ -69,23 +69,30 @@ export default function PokemonDetails() {
                 const response = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
                 // TODO IN PRODUCTION: Add response.ok check and better error handling and data shape checking
                 const result = await response.json();
-                console.log(result)
                 
                 if (result.evolution_chain?.url) {
                     fetchEvolutionChain(result.evolution_chain.url)
                 }
 
-                if (result.habitat?.name) {
-                    setHabitat(result.habitat.name.toUpperCase());
-                }
-
                 if (result.growth_rate?.name) {
-                    setGrowthRate(result.growth_rate.name.toUpperCase());
+                    setGrowthRate(result.growth_rate.name);
                 }
 
                 if (result.evolves_from_species?.name) {
-                    setEvolvesFromSpecies(result.evolves_from_species.name.toUpperCase());
+                    setEvolvesFromSpecies(result.evolves_from_species.name);
                 }
+
+                if (result.flavor_text_entries?.length > 0 ) {
+                    const descriptionEntry = result.flavor_text_entries.find((entry: {language?: {name?: string}}) => {
+                        return entry?.language?.name === 'en';
+                    })
+
+                    if (descriptionEntry?.flavor_text) {
+                        setDescription(descriptionEntry.flavor_text)
+                    }
+                }
+
+                
             } catch (err) {
                 // TODO IN PRODUCTION: Add better error handling
                 console.error(err);
@@ -142,51 +149,57 @@ export default function PokemonDetails() {
                     <span>Back</span>
                 </button>
 
-                {loading && <h1 className="text-lg">Loading...</h1>}
+                {loading && <p className="text-lg">Loading...</p>}
 
-                {pokemonDetails && <div className={styles['pokemon-details']}>
-                    <div className={styles['primary-info']}>
-                        <h1>{pokemonDetails?.name}</h1>
-                        
-                        <div className={styles['image-container']}>
-                            <img src={pokemonDetails.image} alt={pokemonDetails?.name} />
+                {pokemonDetails && <div className={styles['pokemon-info-container']}>
+                    <h1 className="luckiest-guy">{pokemonDetails?.name}</h1>
+
+                    <div className={styles['pokemon-details']}>
+                        <div className={styles['primary-info']}>
+                            
+                            <div className={styles['image-container']}>
+                                <img src={pokemonDetails.image} alt={pokemonDetails?.name} />
+                            </div>
+                        </div>
+
+                        <div className={styles['stat-info']}>
+                            {description && <p className="flex-column">
+                                <span className={styles['info-title']}>INFO: </span>
+                                <span>{description}</span>
+                            </p>}
+
+                            {pokemonDetails.types && <p>
+                                <span className={styles['info-title']}>TYPE: </span>
+                                    {pokemonDetails.types.map((type, i, array) => {
+                                        const text = i === array.length - 1 ? type : `${type}, `
+                                        return <span key={`${i}-${type}`} className={styles['info-text']}>{text}</span>
+                                    })}
+                            </p>}
+
+                            {growthRate && <p>
+                                <span className={styles['info-title']}>GROWTH RATE: </span>
+                                <span className={styles['info-text']}>{growthRate}</span>
+                            </p>}
+
+                            {(evolvesFromSpecies && evolvesFromSpecies !== pokemonDetails?.name) && <p>
+                                <span className={styles['info-title']}>EVOLVES FROM: </span>
+                                <span className={styles['info-text']}>{evolvesFromSpecies}</span>
+                            </p>}
+
+                            {pokemonDetails?.sound && <div className={styles['sound-button-container']}>
+                                <hr />
+                                <button onClick={playCry} className={styles['sound-button']}>PLAY CRY</button>
+                            </div>}
                         </div>
                     </div>
-
-                    <div>
-                        {habitat && <p>
-                            <span>Habitat: </span>
-                            <span>{habitat}</span>
-                        </p>}
-
-                        {growthRate && <p>
-                            <span>Growth Rate: </span>
-                            <span>{growthRate}</span>
-                        </p>}
-
-                        {(evolvesFromSpecies && evolvesFromSpecies !== pokemonDetails?.name?.toUpperCase()) && <p>
-                            <span>Evolves From: </span>
-                            <span>{evolvesFromSpecies}</span>
-                        </p>}
-
-                        {pokemonDetails.types && <p>
-                            <span>Types: </span>
-                            {pokemonDetails.types.map((type, i, array) => {
-                                const text = i === array.length - 1 ? type : `${type}, `
-                                return <span key={`${i}-${type}`}>{text}</span>
-                            })}
-                        </p>}
-
-                        <hr />
-
-                        {pokemonDetails?.sound && <button onClick={playCry}>Play Cry</button>}
-                    </div>
+                    
+                    
                 </div>}
 
-                {/* TODO IN PRODUCTION: I'd add more detail to the data and here, so you could see different possible evolution paths */}
+                {/* TODO IN PRODUCTION: I'd add more detail to the data and update JSX here, so you could see different possible evolution paths */}
                 {evolutionChain.length > 0 && 
                     <div className={styles['evolution-container']}>
-                        <h2>Potential Evolution</h2>
+                        <h2>Evolution</h2>
                         <div className={styles['evolution-grid']}>
                             {evolutionList}
                         </div>

@@ -53,11 +53,6 @@ ul {
   padding: 0;
 }
 
-.page-content {
-  width: 80%;
-  max-width: 1280px;
-}
-
 a {
   text-decoration: none;
   color: inherit;
@@ -83,12 +78,33 @@ a:visited {
 
 .btn.text-style {
   background-color: transparent;
+  padding: 0;
+}
+
+/* LAYOUT */
+.page-content {
+  width: 80%;
+  max-width: 1280px;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* FONTS */
+.luckiest-guy {
+  font-family: "Luckiest Guy", cursive;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .text-lg {
   font-size: 2rem;
 }
 
+/* RESPONSIVE STYLING */
 @media(max-width: 600px) {
   .page-content {
     width: 90%;

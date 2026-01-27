@@ -1,10 +1,5 @@
 .card {
-    /* background-color: rgb(243, 243, 243); */
-    /* background-color: #eff3f6; */
-    background-color: #eef0f1;
-    /* background-color: #edf3f7; */
-    /* background-color: #e1ecf4; */
-
+    background-color: #e4e6e6;
     border-radius: 6px;
     padding: 18px 18px 24px;
     transition: all 0.2s ease-in;
@@ -20,10 +15,11 @@
 }
 
 .card-title {
-    font-size: 1.25rem;
+    font-size: 1.7rem;
     color: var(--text-dark);
     text-transform: capitalize;
     margin-bottom: 16px;
+    overflow-wrap: break-word;
 }
 
 .card.link-disabled {
@@ -37,7 +33,7 @@
 .card:hover {
     transform: translateY(-2px);
     box-shadow: 0 0.3rem 0.3rem #2e232b33;
-    background-color: #c6dcea;
+    background-color: #c3c7c7;
 }
 
 .type-list {
@@ -47,11 +43,8 @@
 }
 
 .type-list li {
-    /* border: 1px solid #443777;
-    color: #443777; */
     color: white;
-    /* background: #78728e; */
-    background: var(--pokemon-blue-dark);
+    background-color: #5f7489;;;
     padding: 4px 8px;
     border-radius: 4px;
     display: flex;
@@ -63,8 +56,7 @@
 }
 
 .image-container {
-    /* background: #fbfcfd; */
-    background: #fdfeff;
+    background:  #fbfcfd;
     border-radius: 4px;
     width: 100%;
     margin-bottom: 20px;

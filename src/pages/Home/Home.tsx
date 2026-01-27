@@ -60,7 +60,7 @@ function Home() {
 
     return (
         <div className={`${styles.home} page-content`}>
-            <h1>Pokédex</h1>
+            <h1 className="luckiest-guy">Pokédex</h1>
             {error && 
                 <div className={styles['user-message']}>
                     <h1 className="error">{error}</h1>

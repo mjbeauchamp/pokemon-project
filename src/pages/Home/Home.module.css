@@ -4,9 +4,14 @@
 }
 
 .home h1 {
-    font-size: 3.2rem;
-    color: var(--text-dark);
-    margin-bottom: 20px;
+    font-size: 5.5rem;
+    color: var(--pokemon-yellow);
+    margin: 30px 0 28px;
+    text-shadow:
+    -4px -4px 0 var(--pokemon-blue),
+     4px -4px 0 var(--pokemon-blue),
+    -4px  4px 0 var(--pokemon-blue),
+     4px  4px 0 var(--pokemon-blue);
 }
 
 .container {
@@ -71,5 +76,10 @@ input.list-control {
 @media(max-width: 600px) {
     .home {
         padding: 30px 30px 60px;
+    }
+
+    .home h1 {
+        font-size: 4rem;
+        margin: 20px 0 0;
     }
 }
