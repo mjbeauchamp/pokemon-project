@@ -186,7 +186,7 @@
     }
 }
 
-@media(max-width: 700px) {
+@media(max-width: 750px) {
     .pokemon-details-container {
         padding: 30px 40px 60px;
     }
@@ -203,5 +203,18 @@
 
     .stat-info {
         max-width: 300px;
+    }
+
+    .evolution-container {
+        width: 90%;
+        max-width: 350px;
+        align-self: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .evolution-grid {
+        width: 100%;
     }
 }

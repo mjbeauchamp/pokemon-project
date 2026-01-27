@@ -21,7 +21,7 @@ function Home() {
         throw new Error('Pokemon data context not available.');
     }
 
-    const { pokemon, types, loading, error } = pokemonContext;
+    const { pokemon, loading, error } = pokemonContext;
 
     const [searchTerm, setSearchTerm] = useState('');
     const [debouncedSearchTerm, setDebouncedSearchTerm] = useState('');
@@ -56,7 +56,21 @@ function Home() {
         return [...filteredPokemon].sort((a: IPokemonWithDetails, b: IPokemonWithDetails) => {
             return sortOrder === "asc" ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name);
         });
-    }, [pokemon, debouncedSearchTerm, sortOrder, typeFilter])
+    }, [pokemon, debouncedSearchTerm, sortOrder, typeFilter]);
+
+    const types = pokemon.reduce((acc: Set<string>, val: IPokemonWithDetails) => {
+        if (val.types?.length) {
+            val.types.forEach(type => {
+                if (!acc.has(type)) {
+                    acc.add(type);
+                }
+            });
+            
+            return acc;
+        } 
+        
+        return acc;
+    }, new Set());
 
     return (
         <div className={`${styles.home} page-content`}>

@@ -26,6 +26,7 @@ export default function PokemonDetails() {
         throw new Error('Pokemon data context not available.');
     }
 
+    // TODO FOR PRODUCTION: Get error from context too, handle pokemon data error state for this page
     const { pokemon, loading } = pokemonContext;
 
     const pokemonCry = pokemonDetails?.sound && new Audio(pokemonDetails.sound);
@@ -64,12 +65,17 @@ export default function PokemonDetails() {
             }
         }
 
+        // I'm fetching more granular species data here than what's available in the initial call we make in the provider,
+        // and ideally in production it would be nice to add this data to the context pokemon data, so we could check there 
+        // for it if the user navigates away from this page and then back, rather than re-running this call each time
         const fetchSpeciesData = async (id: string) => {
             try {
                 const response = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
                 // TODO IN PRODUCTION: Add response.ok check and better error handling and data shape checking
                 const result = await response.json();
                 
+                // TODO IN PRODUCTION: Since fetchEvolutionChain involves an async call, I'd spend more time
+                // around async error handling for this call generally
                 if (result.evolution_chain?.url) {
                     fetchEvolutionChain(result.evolution_chain.url)
                 }
@@ -124,8 +130,9 @@ export default function PokemonDetails() {
                 return (
                     <PokemonCard 
                         key={evolutionDetails.id} 
-                        isCurrentDetail={evolutionDetails.id?.toString() === id} {...evolutionDetails}
+                        isCurrentDetail={evolutionDetails.id?.toString() === id}
                         header3={true}
+                        {...evolutionDetails}
                     />
                 )
             }

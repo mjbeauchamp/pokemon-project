@@ -5,7 +5,7 @@ export default function Navbar() {
     return (
         <div className={styles["nav-container"]}>
             <nav>
-                {/* Using ul isn't necessary here since there's only one link, but I'm using it as an example for if there were multiple links */}
+                {/* Using ul isn't necessary here since there's only one link, but I'm using it as an accessibility example for if there were multiple links */}
                 <ul>
                     <li>
                         <Link to ="/" aria-label="Home">

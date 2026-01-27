@@ -8,7 +8,6 @@ interface IPokemonProviderProps {
 
 export interface IPokemonContextType {
     pokemon: IPokemonWithDetails[];
-    types: Set<string>;
     loading: boolean;
     error: string;
 }
@@ -80,22 +79,8 @@ export default function PokemonProvider({ children }: IPokemonProviderProps) {
         fetchData();
     }, []);
 
-    const types = pokemon.reduce((acc: Set<string>, val: IPokemonWithDetails) => {
-        if (val.types?.length) {
-            val.types.forEach(type => {
-                if (!acc.has(type)) {
-                    acc.add(type);
-                }
-            });
-            
-            return acc;
-        } 
-        
-        return acc;
-    }, new Set());
-
     return (
-        <PokemonContext.Provider value={{ pokemon, types, loading, error }}>
+        <PokemonContext.Provider value={{ pokemon, loading, error }}>
             { children }
         </PokemonContext.Provider>
     )

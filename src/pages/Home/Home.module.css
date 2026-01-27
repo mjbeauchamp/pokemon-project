@@ -1,6 +1,8 @@
 .home {
     background: #fdfeff;
     padding: 30px 60px 60px;
+    display: flex;
+    flex-direction: column;
 }
 
 .home h1 {
@@ -71,6 +73,14 @@
 
 input.list-control {
     min-width: 250px;
+}
+
+@media(max-width: 750px) {
+    .container {
+        width: 90%;
+        max-width: 350px;
+        align-self: center;
+    }
 }
 
 @media(max-width: 600px) {
